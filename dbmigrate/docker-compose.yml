@@ -10,7 +10,7 @@ services:
       MYSQL_USER: logapp
       MYSQL_PASSWORD: logapp123
     ports:
-      - '3306:3306'
+      - '3307:3306'
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./mysqlsampledatabase.sql:/docker-entrypoint-initdb.d/01-mysqlsampledatabase.sql
