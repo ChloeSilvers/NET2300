@@ -67,3 +67,11 @@ pretty_print_message "$json_message"
 
 update_job_request_status "$JOB_ID" "$STATUS_AI_PROCESSING_PENDING"
 echo "Updated job_request.id=${JOB_ID} status to $STATUS_AI_PROCESSING_PENDING"
+
+SCAN_Result=$(yara /rules/malware.yar $FILE_PATH)
+
+if [ -n "$SCAN_RESULT" ]; then
+   STATUS="INFECTED"
+else
+   STATUS="CLEAN"
+fi
